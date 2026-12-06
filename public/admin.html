@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style2.css">
+<link rel="stylesheet" href="/admin2.css">
+</head>
+<body>
+<main class="admin-container">
+
+  <div class="admin-header">
+    <h1>Админ-панель</h1>
+  </div>
+
+  <section id="loginView" class="card" hidden>
+    <h2>Вход</h2>
+    <form id="loginForm">
+      <label>Логин <input type="text" id="username" required></label>
+      <label>Пароль <input type="password" id="password" required></label>
+      <button type="submit" class="btn btn-primary">Войти</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <section id="panelView" hidden>
+    <div class="card">
+      <h2>Тексты</h2>
+      <form id="contentForm">
+        <label>Заголовок <input type="text" id="fTitle" maxlength="200"></label>
+        <label>Подзаголовок <input type="text" id="fSubtitle" maxlength="300"></label>
+        <label>Текст <textarea id="fText" rows="8" maxlength="20000"></textarea></label>
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <span id="contentSaved" class="ok" hidden>Сохранено ✓</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>GIF / Картинка</h2>
+      <p class="muted">Вставьте прямую ссылку на гифку (например, загруженную на GitHub).</p>
+      <form id="mediaForm">
+        <label>Ссылка на файл
+          <input type="url" id="mediaInput" placeholder="https://..." required>
+        </label>
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Сохранить ссылку</button>
+          <span id="uploadStatus" class="ok" style="display:none;"></span>
+        </div>
+      </form>
+      <div id="currentMedia" class="current-media" style="margin-top:20px;"></div>
+      <button id="deleteMediaBtn" class="btn btn-danger" hidden style="margin-top:10px;">Удалить гифку</button>
+    </div>
+
+    <div class="card row" style="justify-content: space-between;">
+      <a href="/" target="_blank" class="btn btn-ghost">Открыть сайт →</a>
+      <button id="logoutBtn" class="btn btn-ghost">Выйти</button>
+    </div>
+  </section>
+
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

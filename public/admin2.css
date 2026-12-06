@@ -1,0 +1,139 @@
+.admin-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: clamp(30px, 5vw, 60px) clamp(20px, 4vw, 32px);
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.admin-header h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  margin: 0;
+  color: #000;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(20px, 4vw, 32px);
+  margin-bottom: 24px;
+}
+.card h2 {
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+input[type=text],
+input[type=url], /* <--- ДОБАВИЛИ ВОТ ЭТУ СТРОКУ */
+input[type=password],
+textarea,
+input[type=file] {
+  width: 100%;
+  margin-top: 8px;
+  background: #ffffff;
+  color: var(--fg);
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, textarea:focus {
+  border-color: #000;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+}
+textarea { resize: vertical; min-height: 140px; }
+
+.row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all .2s;
+}
+.btn-primary {
+  background: #000000;
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: #333333;
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid #d1d5db;
+}
+.btn-ghost:hover { background: #f3f4f6; }
+.btn-danger {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+.btn-danger:hover { background: #fee2e2; }
+
+.error { color: #dc2626; font-size: 14px; margin-top: 12px; min-height: 1em; }
+.ok    { color: #16a34a; font-size: 14px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.progress {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+#progressBar {
+  height: 100%;
+  width: 0;
+  background: #000;
+  transition: width .2s;
+}
+
+.current-video { margin: 20px 0; }
+.current-video video {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  background: #000;
+}
+
+/* Фикс серых полей автозаполнения */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: #111111 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+[hidden] {
+  display: none !important;
+}
