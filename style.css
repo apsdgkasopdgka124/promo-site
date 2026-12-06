@@ -1,0 +1,70 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #666666;
+  --border: #eaeaea;
+  --card-bg: #f9f9f9;
+}
+
+html, body { background: var(--bg); color: var(--fg); }
+body {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(30px, 8vw, 80px) clamp(20px, 5vw, 40px) 80px;
+}
+
+/* Блок с GIF */
+.media-wrap { margin-bottom: clamp(30px, 6vw, 50px); }
+.media-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f0f0f0;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 40px -15px rgba(0,0,0,0.08);
+}
+.media {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Блок с текстом */
+.text-block {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(24px, 5vw, 48px);
+  font-size: clamp(16px, 2.2vw, 19px);
+  color: #333;
+}
+.text-block p {
+  margin-bottom: 1.5em;
+}
+.text-block p:last-child {
+  margin-bottom: 0;
+}
+.text-block i {
+  color: #000;
+}
+
+/* Анимация появления */
+.reveal { opacity: 0; transform: translateY(20px); animation: reveal .8s cubic-bezier(.2,.7,.2,1) forwards; }
+.media-wrap { animation-delay: .1s; }
+.text-block { animation-delay: .3s; }
+@keyframes reveal { to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  .media-container { border-radius: 14px; }
+  .text-block      { border-radius: 14px; }
+}
